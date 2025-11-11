@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página 1 - Miembros de la Cooperativa</title>
+    <link rel="stylesheet" href="static/estilos.css">
+    <style>
+        /* 🔹 Estilo para el saludo animado */
+        #bienvenida {
+            margin: 20px auto;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2a6ebb;
+            text-align: center;
+            width: fit-content;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid #2a6ebb;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards, typing 3s steps(40, end) 1s forwards;
+        }
+
+        /* Efecto de escritura */
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Efecto de entrada suave */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Efecto de cursor parpadeante */
+        #bienvenida::after {
+            content: "";
+            border-right: 3px solid #2a6ebb;
+            animation: blink 0.7s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: #2a6ebb; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="titulo-animado">Miembros de la Cooperativa</h1>
+</header>
+
+<!-- Aquí aparecerá el saludo animado -->
+<p id="bienvenida"></p>
+
+<main>
+    <section>
+        <h2 class="subtitulo-animado">Registro de Miembros</h2>
+        <table class="tabla-productos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Cargo</th>
+                    <th>Correo</th>
+                    <th>Fecha de Ingreso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>Juan</td>
+                    <td>Pérez</td>
+                    <td>Presidente</td>
+                    <td>juanperez@coop.com</td>
+                    <td>2022-03-10</td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>María</td>
+                    <td>Gómez</td>
+                    <td>Vicepresidenta</td>
+                    <td>mariag@coop.com</td>
+                    <td>2021-11-20</td>
+                </tr>
+                <tr>
+                    <td>003</td>
+                    <td>Pedro</td>
+                    <td>Martínez</td>
+                    <td>Tesorero</td>
+                    <td>pedrom@coop.com</td>
+                    <td>2023-02-15</td>
+                </tr>
+                <tr>
+                    <td>004</td>
+                    <td>Ana</td>
+                    <td>Ruiz</td>
+                    <td>Secretaria</td>
+                    <td>anar@coop.com</td>
+                    <td>2024-01-05</td>
+                </tr>
+                <tr>
+                    <td>005</td>
+                    <td>Jorge</td>
+                    <td>Benítez</td>
+                    <td>Vocal</td>
+                    <td>jorgeb@coop.com</td>
+                    <td>2023-06-18</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="botones">
+        <a href="index.html" class="boton-link">Volver a Inicio</a>
+        <a href="pagina2.html" class="boton-link">Ir a Página 2</a>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 - Derechos de autor: <strong>Anjelo Cabrera</strong></p>
+</footer>
+
+<!-- 🧠 Script con animación -->
+<script>
+    // a. Mostrar mensaje de bienvenida inicial
+    alert("¡Bienvenido al registro de miembros de la cooperativa!");
+
+    // b. Preguntar el nombre del usuario
+    let nombreUsuario = prompt("Por favor, ingresa tu nombre:");
+
+    // Si no escribe nada, usar "Invitado"
+    if (!nombreUsuario) {
+        nombreUsuario = "Invitado";
+    }
+
+    // c. Dar la bienvenida personalizada
+    alert("¡Hola " + nombreUsuario + "! Gracias por visitar nuestra página.");
+
+    // d. Mostrar el nombre en la página con animación
+    const mensaje = "Bienvenido/a, " + nombreUsuario + " 👋";
+    const bienvenida = document.getElementById("bienvenida");
+
+    // Esperar un poco antes de mostrar la animación
+    setTimeout(() => {
+        bienvenida.textContent = mensaje;
+    }, 1000);
+</script>
+
+</body>
+</html>
